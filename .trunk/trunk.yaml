@@ -45,8 +45,9 @@ lint:
         - Dockerfile
         - .devcontainer/**
         - .github/**
-    # Upstream MIT files vendored from sense-energy==0.15.2 (normalized only
-    # for trailing spaces and CRLF to satisfy git-diff-check; no code edits).
+    # Upstream MIT files vendored from sense-energy==0.15.2 (normalized for
+    # trailing spaces/CRLF for git-diff-check, plus `self._mfa_token = str()`
+    # in sense_api.py for Bandit B105; no other code edits).
     # Format/style/type linters only; all security scanners still run on them.
     - linters: [black, flake8, isort, pyright, ruff]
       paths:

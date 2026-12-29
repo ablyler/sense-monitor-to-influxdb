@@ -28,8 +28,8 @@ VENDORED_SHA256 = {
     ),
     "sense_api.py": "".join(
         (
-            "0172fd3ad0e956b3c00f8b39509a117a",
-            "ad2690d35794160b1fff432483ea1690",
+            "b176bf722e6b2e5c37a845155f8910c4",
+            "d6f76d77c343b7ad9f2c050df813f548",
         )
     ),
     "sense_exceptions.py": "".join(
@@ -212,7 +212,8 @@ class SenseOfflineRegressionTests(unittest.IsolatedAsyncioTestCase):
             "sense_monitor_to_influxdb_test",
             REPO_ROOT / "sense-monitor-to-influxdb.py",
         )
-        assert spec is not None and spec.loader is not None
+        if spec is None or spec.loader is None:
+            raise RuntimeError("Failed to load entrypoint module")
         module = importlib.util.module_from_spec(spec)
 
         with (
