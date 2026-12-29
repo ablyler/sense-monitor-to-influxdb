@@ -4,10 +4,13 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
+aiohttp = "*"
+ciso8601 = "*"
 influxdb-client = "*"
-sense-energy = "*"
+msgpack = "*"
 python-decouple = "*"
 retry2 = "*"
+websockets = ">=14.0"
 
 [dev-packages]
 
